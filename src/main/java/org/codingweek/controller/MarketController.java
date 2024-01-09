@@ -3,11 +3,11 @@ package org.codingweek.controller;
 import java.net.URL;
 import java.util.*;
 
-import org.codingweek.ApplicationContext;
 import org.codingweek.db.entity.*;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.*;
+import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.*;
@@ -49,14 +49,14 @@ public class MarketController extends Controller implements Observeur{
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
-        listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
-        listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
-        listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.SERVICE, "Hebdomadaire", "Ugine", "ljhsdgljf"));
         listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.SERVICE, "Hebdomadaire", "Ugine", "ljhsdgljf"));
         listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.SERVICE, "Hebdomadaire", "Ugine", "ljhsdgljf"));
         listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
         listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.SERVICE, "Hebdomadaire", "Ugine", "ljhsdgljf"));
+        listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
+        listTest.add(new Offer("sg<g<g<fg sbdfhdfdf wdfg wdfgw ggdwg", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
+        listTest.add(new Offer("wfgwf wdwgg gwgg gwgs", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
+        listTest.add(new Offer("<sdfbfn>",  "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.SERVICE, "Hebdomadaire", "Ugine", "ljhsdgljf"));
         listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
         listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.SERVICE, "Hebdomadaire", "Ugine", "ljhsdgljf"));
         listTest.add(new Offer("Un truc", "blablabla", new User("Un", "gens", "blupblup", "hgkvhg", "khgsvdk", "kjhsvdfkjv", "ljhsdf", 4), 100, OfferType.LOAN, "Hebdomadaire", "Ugine", "ljhsdgljf"));
@@ -66,7 +66,7 @@ public class MarketController extends Controller implements Observeur{
         this.priceChoice.getSelectionModel().select(0);
         this.frequencyChoice.getItems().setAll("Tout type de frequence", "Unique", "Journalier", "Hebdomadaire", "Mensuelle", "Annuelle");
         this.frequencyChoice.getSelectionModel().select(0);
-        this.sortChoice.getItems().setAll("Prix croissant", "Prix décroissant", "Titre A-Z", "Titre Z-A", "Auteur A-Z", "Auteur Z-A");
+        this.sortChoice.getItems().setAll("Prix croissant", "Prix décroissant", "Titre A-Z", "Titre Z-A");
         this.sortChoice.getSelectionModel().select(0);
         this.offers.clear();
         for(Offer offer : listTest){
@@ -85,7 +85,6 @@ public class MarketController extends Controller implements Observeur{
     public void refresh() {
         this.scrollField.getChildren().clear();
         Pane pane;
-        Pane spacePane;
         int x = 0;
         HBox hbox = new HBox();
         for(Offer offer : this.offers){
@@ -145,6 +144,8 @@ public class MarketController extends Controller implements Observeur{
         VBox vbox = new VBox();
         ImageView image = new ImageView();
         image.setImage(ImageHandler.getImage(offer.getPath()));
+        image.setTranslateX(20);
+        image.setTranslateY(20);
         Label titleLabel = new Label(offer.getTitle());
         Label priceLabel = new Label(offer.getPrice() + " florains");
         String offerType;
@@ -159,14 +160,18 @@ public class MarketController extends Controller implements Observeur{
             offerType = "";
         }
         Label offerTypeLabel = new Label(offerType);
-        Label ownerLabel = new Label("by : " + offer.getOwner());
+        Label ownerLabel = new Label("by : " + offer.getOwner().getFirstName() + " " + offer.getOwner().getLastName());
         Label frequencyLabel = new Label(offer.getFrequency());
         vbox.getChildren().addAll(titleLabel, priceLabel, offerTypeLabel, ownerLabel, frequencyLabel);
         hbox.getChildren().addAll(image, vbox);
         pane.getChildren().add(hbox);
         pane.getStyleClass().add("offer");
+        pane.setMinSize(100, 100);
         titleLabel.getStyleClass().add("title");
         priceLabel.getStyleClass().add("price");
+        vbox.getStyleClass().add("margin");
+        image.setFitHeight(200);
+        image.setFitWidth(200);
         return pane;
     }
 }
