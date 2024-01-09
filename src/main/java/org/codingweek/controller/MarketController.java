@@ -12,6 +12,7 @@ import javafx.scene.control.*;
 import javafx.scene.image.*;
 import javafx.scene.layout.*;
 import org.codingweek.model.ImageHandler;
+import org.codingweek.model.filter.Frequency;
 import org.codingweek.model.filter.OfferType;
 
 public class MarketController extends Controller implements Observeur{
