@@ -74,7 +74,7 @@
                   <Image url="@../img/Notifications.png" />
                </image>
             </ImageView>
-            <Label fx:id="notifLabel" layoutX="1140.0" layoutY="13.0" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: red; -fx-background-radius: 15px;" text="10">
+            <Label fx:id="notifLabel" alignment="CENTER" layoutX="1140.0" layoutY="13.0" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: red; -fx-background-radius: 15px;" text="10">
                <font>
                   <Font name="DejaVu Sans Bold" size="15.0" />
                </font>

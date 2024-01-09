@@ -90,6 +90,7 @@ public class NavbarController extends Controller implements Observeur{
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        setNotifs();
         switch(ApplicationContext.getInstance().getPageType()){
             case ACCOUNT:
                 this.accountButton.setStyle("-fx-text-fill: -fx-white");
@@ -115,6 +116,7 @@ public class NavbarController extends Controller implements Observeur{
 
     @Override
     public void refresh() {
+        setNotifs();
         this.accountButton.setStyle("-fx-text-fill: -fx-dark");
         this.marketButton.setStyle("-fx-text-fill: -fx-dark");
         this.messageButton.setStyle("-fx-text-fill: -fx-dark");
@@ -134,6 +136,10 @@ public class NavbarController extends Controller implements Observeur{
                 break;
             default:
         }
+    }
+
+    public void setNotifs(){
+        this.notifLabel.setText("");
     }
 
 }
