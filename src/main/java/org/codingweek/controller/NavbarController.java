@@ -30,6 +30,9 @@ public class NavbarController extends Controller implements Observeur{
     private Button offerButton;
 
     @FXML
+    private Label notifLabel;
+
+    @FXML
     void clickLogo(MouseEvent event) {
         ApplicationContext.getInstance().setPageType(Page.MARKET);
         try {
